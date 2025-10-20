@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="xmlUserRepository" class="com.lab.framework.task8.XmlConfiguredUserRepository"/>
+
+    <bean id="xmlUserService" class="com.lab.framework.task8.XmlConfiguredUserService">
+        <constructor-arg ref="xmlUserRepository"/>
+    </bean>
+
+    <bean id="xmlReportDataSource" class="com.lab.framework.task18.XmlReportDataSource"/>
+
+    <bean id="xmlReportGenerator" class="com.lab.framework.task18.XmlReportGenerator">
+        <property name="dataSource" ref="xmlReportDataSource"/>
+    </bean>
+
+    <bean id="beanWithPayload" class="com.lab.framework.task28.XmlBeanWithPayload">
+        <constructor-arg value="Продукт из XML"/>
+        <constructor-arg value="2024"/>
+    </bean>
+
+    <bean id="xmlConstructorDependency" class="com.lab.framework.task29.XmlConstructorDependency"/>
+    <bean id="xmlConstructorConsumer" class="com.lab.framework.task29.XmlConstructorConsumer">
+        <constructor-arg ref="xmlConstructorDependency"/>
+    </bean>
+</beans>
